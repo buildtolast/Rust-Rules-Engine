@@ -28,3 +28,16 @@ jobs:
           tool: cargo-audit
       # Ignored advisories, each with a reason, live in .cargo/audit.toml.
       - run: cargo audit
+  npm-audit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Fails on moderate or higher. Allowed advisories, each with a reason,
+      # live in frontend/audit-ci.jsonc.
+      - run: npx --yes audit-ci@7 --config audit-ci.jsonc

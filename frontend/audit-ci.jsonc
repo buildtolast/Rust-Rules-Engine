@@ -1,0 +1,7 @@
+{
+  "$schema": "https://github.com/IBM/audit-ci/raw/main/docs/schema.json",
+  // Fail on moderate, high and critical advisories.
+  "moderate": true,
+  // Every allowed advisory needs a reason. Remove entries as soon as the fix lands.
+  "allowlist": []
+}
